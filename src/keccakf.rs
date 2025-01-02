@@ -32,7 +32,7 @@ const RC: [u64; ROUNDS] = [
 cfg_if::cfg_if! {
     if #[cfg(all(target_os = "zkvm", target_vendor = "risc0", target_arch = "riscv32"))] {
         use crate::pico;
-        use succinct::keccakf;
+        use pico::keccakf;
     } else {
         keccak_function!("`keccak-f[1600, 24]`", keccakf, ROUNDS, RC);
     }
