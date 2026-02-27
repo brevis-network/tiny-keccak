@@ -149,7 +149,7 @@ mod keccakf;
 ))]
 
 cfg_if::cfg_if! {
-    if #[cfg(all(target_os = "zkvm", target_vendor = "risc0", target_arch = "riscv32"))] {
+    if #[cfg(all(target_os = "zkvm", target_vendor = "pico", target_arch = "riscv64"))] {
         mod pico;
         pub use pico::keccakf;
     } else {

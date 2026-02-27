@@ -30,7 +30,7 @@ const RC: [u64; ROUNDS] = [
 ];
 
 cfg_if::cfg_if! {
-    if #[cfg(all(target_os = "zkvm", target_vendor = "risc0", target_arch = "riscv32"))] {
+    if #[cfg(all(target_os = "zkvm", target_vendor = "pico", target_arch = "riscv64"))] {
         use crate::pico;
         use pico::keccakf;
     } else {
